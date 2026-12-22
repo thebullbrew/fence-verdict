@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Fence Verdict — Repair, Replace, or Remove?</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0E1A11">
+<link rel="icon" href="icons/icon-32.png"><link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+:root{--bg:#0E1A11;--surface:#16241A;--text:#F0EBDC;--accent:#B49A5B;--accent2:#8A5A33;--muted:#b9b09a;--line:#8A5A33}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+.eyebrow{color:var(--accent);letter-spacing:.22em;text-transform:uppercase;font-size:.72rem;text-align:center}
+h1{font-size:2.6rem;text-align:center;margin:.2em 0 .1em;font-weight:700}h1 .orn{color:var(--accent2)}
+.sub{text-align:center;color:var(--muted);font-style:italic;max-width:640px;margin:0 auto 20px}
+.card{background:var(--surface);border:1.5px dashed var(--line);border-radius:10px;padding:18px;margin:16px 0}
+.card h2{margin-top:0;font-size:1.25rem;color:var(--accent)} .card h2::before{content:"◆ ";color:var(--accent2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:640px){.grid{grid-template-columns:1fr}h1{font-size:2rem}}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:10px;background:#0a120c;color:var(--text);border:1px solid var(--line);border-radius:6px;font-family:inherit;font-size:1rem}
+button{background:var(--accent2);color:#fff;border:1px solid var(--accent);padding:11px 18px;border-radius:6px;font-family:inherit;font-size:1rem;cursor:pointer}
+button.gold{background:var(--accent);color:#141a10;font-weight:bold}
+.presets{display:flex;flex-wrap:wrap;gap:8px}.presets button{font-size:.85rem;padding:8px 12px}
+.seal{display:inline-block;border:3px double var(--accent);color:var(--accent);border-radius:50%;width:168px;height:168px;line-height:1.25;text-align:center;padding-top:52px;font-weight:bold;font-size:1.15rem;transform:rotate(-6deg);background:rgba(180,154,91,.08)}
+.hero{display:flex;gap:20px;align-items:center;flex-wrap:wrap}.big{font-size:2rem;color:var(--accent);font-weight:bold}
+table{width:100%;border-collapse:collapse;font-size:.92rem}th,td{padding:7px 8px;border-bottom:1px solid #2c3d2f;text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--accent)}
+.bar{display:flex;height:22px;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:8px 0}.bar div{height:100%}
+.small{font-size:.85rem;color:var(--muted)} .saved div{border-bottom:1px dashed var(--line);padding:8px 0;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
+</style></head><body><div class="wrap">
+<div class="eyebrow">❦ The Daily Verdict Series ❦</div>
+<h1><span class="orn">◆</span> The Fence Verdict <span class="orn">◆</span></h1>
+<p class="sub">A leaning fence gets three quotes and one argument with the neighbour. This does the honest math: repair it, replace it, or take it down — with the neighbour's share, your privacy value, and resale credit all priced in the open.</p>
+
+<div class="card"><h2>Presets</h2><div class="presets" id="presets"></div></div>
+
+<div class="card"><h2>The Fence &amp; The Ground</h2><div class="grid">
+<div><label>Fence length (linear ft)</label><input id="length" type="number" value="180"></div>
+<div><label>Years you will hold the property</label><input id="hold" type="number" value="10"></div>
+<div><label>Discount rate (%)</label><input id="disc" type="number" step="0.1" value="4"></div>
+<div><label>Damaged / rotten share of the fence (%)</label><input id="damaged" type="number" value="25"></div>
+<div><label>What privacy &amp; pets are worth to you ($/month)</label><input id="privacy" type="number" value="85"></div>
+<div><label>Neighbour pays this share of shared work (%)</label><input id="nshare" type="number" value="50"></div>
+<div><label>Neighbour split actually agreed?</label><select id="nagreed"><option value="1">Yes — agreed in writing / handshake I trust</option><option value="0" selected>Not yet agreed</option></select></div>
+<div><label>Removal &amp; disposal cost ($/ft, replace &amp; remove roads)</label><input id="removal" type="number" step="0.5" value="4"></div>
+</div></div>
+
+<div class="card"><h2>Repair Road</h2><div class="grid">
+<div><label>Repair quote — posts, rails, pickets ($) total</label><input id="repairQuote" type="number" value="1800"></div>
+<div><label>Years the repair realistically buys</label><input id="repairLife" type="number" value="5"></div>
+<div><label>Annual upkeep while repaired ($/yr)</label><input id="repairUpkeep" type="number" value="120"></div>
+<div><label>DIY patch cost instead ($, do-nothing road)</label><input id="diyCost" type="number" value="150"></div>
+<div><label>Expected incident cost/yr on a failing fence ($ — escapes, disputes, liability)</label><input id="incident" type="number" value="260"></div>
+</div></div>
+
+<div class="card"><h2>Replace Road</h2><div class="grid">
+<div><label>Material</label><select id="material">
+<option value="wood" selected>Wood privacy — $32/ft, 15-yr life, $150/yr upkeep</option>
+<option value="vinyl">Vinyl privacy — $48/ft, 25-yr life, $60/yr upkeep</option>
+<option value="chain">Chain-link — $19/ft, 20-yr life, $40/yr upkeep</option>
+<option value="alum">Aluminium — $58/ft, 30-yr life, $50/yr upkeep</option>
+</select></div>
+<div><label>Installed cost ($/ft) — edit to your quote</label><input id="perFt" type="number" step="0.5" value="32"></div>
+<div><label>Expected life of new fence (years)</label><input id="newLife" type="number" value="15"></div>
+<div><label>Annual upkeep, new fence ($/yr)</label><input id="newUpkeep" type="number" value="150"></div>
+<div><label>Resale recovery at sale (% of install cost, before life scaling)</label><input id="resalePct" type="number" value="40"></div>
+</div><p class="small">Resale credit is scaled by the life left in the fence when you sell. A fence at the end of its life earns no credit — buyers can see a leaning fence too.</p></div>
+
+<div class="card"><h2>The Verdict</h2><div class="hero"><div class="seal" id="seal">—</div><div style="flex:1;min-width:260px">
+<div class="big" id="headline">—</div><p id="verdictText">—</p>
+<p class="small" id="solvers">—</p></div></div>
+<div id="bar" class="bar"></div><p class="small" id="barLegend"></p>
+<div id="ledger"></div></div>
+
+<div class="card"><h2>Replace-Quote Sensitivity</h2><p class="small">True NPV cost of replacing, as the per-foot quote moves. Your break-even quote is lit.</p><div id="sens"></div></div>
+
+<div class="card"><h2>Save This Case</h2><div class="grid"><div><label>Case name</label><input id="caseName" placeholder="e.g. Grandmother house, back line"></div>
+<div style="display:flex;align-items:end;gap:8px"><button class="gold" id="saveBtn">Save case</button><button id="copyBtn">Copy summary</button></div></div>
+<div class="saved" id="saved"></div></div>
+
+<div class="card"><h2>The Method</h2>
+<p>Every road is priced in present value over your hold. <strong>Repair</strong> pays the quote now — and if your hold outlives the repair, it pays for a replacement in the year the repair dies, discounted back, with credit for the life left in that second fence at sale. <strong>Replace</strong> pays install plus removal today, minus the neighbour's agreed share, plus upkeep, minus a resale credit scaled by remaining life. <strong>Remove</strong> pays removal only, then charges you every month for the privacy and pet containment you gave up. <strong>Patch &amp; pray</strong> is cheapest on paper and pays for it in expected incidents.</p>
+<p>Two plain rules. One: never count a neighbour's share you have not agreed — an unagreed 50% is a fantasy that makes replacement look $3,000 cheaper than it is. Two: a fence that is more than half rotten is not a repair, it is a replacement paid in instalments.</p></div>
+<footer>❦ The Fence Verdict · A daily finance &amp; real-estate tool · Estimates only, not contractor or legal advice — fence-line and cost-share rules vary by state and town. ❦</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const MATERIALS={wood:{perFt:32,life:15,upkeep:150},vinyl:{perFt:48,life:25,upkeep:60},chain:{perFt:19,life:20,upkeep:40},alum:{perFt:58,life:30,upkeep:50}};
+const PRESETS={
+ "The Grandmother House":{length:180,hold:10,disc:4,damaged:25,privacy:85,nshare:50,nagreed:0,removal:4,repairQuote:1800,repairLife:5,repairUpkeep:120,diyCost:150,incident:260,material:"wood",perFt:32,newLife:15,newUpkeep:150,resalePct:40},
+ "Rental Turnover":{length:140,hold:7,disc:5,damaged:45,privacy:25,nshare:0,nagreed:1,removal:4,repairQuote:2600,repairLife:3,repairUpkeep:180,diyCost:200,incident:260,material:"wood",perFt:30,newLife:15,newUpkeep:170,resalePct:30},
+ "Privacy for the Dogs":{length:220,hold:15,disc:4,damaged:15,privacy:90,nshare:50,nagreed:1,removal:5,repairQuote:1400,repairLife:6,repairUpkeep:100,diyCost:120,incident:320,material:"vinyl",perFt:48,newLife:25,newUpkeep:60,resalePct:45},
+ "Chain-Link Cheap":{length:160,hold:10,disc:4,damaged:35,privacy:15,nshare:50,nagreed:1,removal:3,repairQuote:900,repairLife:4,repairUpkeep:60,diyCost:80,incident:120,material:"chain",perFt:19,newLife:20,newUpkeep:40,resalePct:25}
+};
+function num(id){return parseFloat($(id).value)||0}
+function pv(amount,year,r){return amount/Math.pow(1+r,year)}
+function annuity(annual,years,r){let s=0;for(let y=1;y<=years;y++)s+=pv(annual,y,r);return s}
+function money(x){return (x<0?"−$":"$")+Math.abs(Math.round(x)).toLocaleString()}
+function calc(perFtOverride){
+ const L=num('length'),hold=Math.max(1,num('hold')),r=num('disc')/100,nshare=num('nshare')/100,agreed=$('nagreed').value==='1';
+ const effShare=agreed?nshare:0, removal=num('removal')*L, privacyPV=annuity(num('privacy')*12,hold,r);
+ const perFt=perFtOverride!==undefined?perFtOverride:num('perFt'), newLife=Math.max(1,num('newLife'));
+ const install=perFt*L, myInstall=(install+removal)*(1-effShare);
+ const resaleCredit=(num('resalePct')/100)*install*Math.max(0,(newLife-hold)/newLife);
+ const replaceNPV=myInstall+annuity(num('newUpkeep'),hold,r)-pv(resaleCredit,hold,r);
+ // Repair road
+ const myRepair=num('repairQuote')*(1-effShare), rLife=Math.max(1,num('repairLife'));
+ let repairNPV=myRepair+annuity(num('repairUpkeep'),hold,r);
+ let secondCost=0;
+ if(hold>rLife){ secondCost=pv(myInstall,rLife,r); repairNPV+=secondCost;
+   const age2=hold-rLife, credit2=(num('resalePct')/100)*install*Math.max(0,(newLife-age2)/newLife);
+   repairNPV-=pv(credit2,hold,r); repairNPV+=annuity(num('newUpkeep'),hold-rLife,r)/(Math.pow(1+r,rLife)); }
+ const removeNPV=removal+privacyPV;
+ const patchNPV=num('diyCost')+annuity(num('repairUpkeep')*1.4+num('incident'),hold,r)+privacyPV*0.5;
+ return {replaceNPV,repairNPV,removeNPV,patchNPV,install,myInstall,resaleCredit,privacyPV,effShare,secondCost,removal};
+}
+function render(){
+ const c=calc(), hold=num('hold');
+ const roads=[["Repair & hold",c.repairNPV],["Replace it",c.replaceNPV],["Remove it",c.removeNPV],["Patch & pray",c.patchNPV]];
+ roads.sort((a,b)=>a[1]-b[1]); const best=roads[0], second=roads[1], gap=second[1]-best[1];
+ let seal,head;
+ if($('nagreed').value!=='1'&&num('nshare')>0&&(best[0]==='Replace it'||best[0]==='Repair & hold')){seal="VERIFY THE SPLIT";head="The math leans "+best[0].toLowerCase()+" — but only with your own money counted.";}
+ else if(gap<250){seal="CLOSE CALL";head="A coin-flip fence. The roads land within "+money(gap)+" of each other.";}
+ else if(best[0]==='Repair & hold'){seal="REPAIR IT";head="Repair wins by "+money(gap)+" in present value over "+hold+" years.";}
+ else if(best[0]==='Replace it'){seal="REPLACE IT";head="Replace wins by "+money(gap)+" in present value over "+hold+" years.";}
+ else if(best[0]==='Remove it'){seal="TAKE IT DOWN";head="No fence wins by "+money(gap)+" — your privacy is priced cheaper than the lumber.";}
+ else {seal="PATCH & PRAY";head="Patching wins by "+money(gap)+" — cheap, and you accept the incident risk with open eyes.";}
+ if(num('damaged')>=55&&best[0]==='Repair & hold'){seal="REPLACEMENT IN INSTALMENTS";head="Over half the fence is rotten. Repair 'wins' on paper by "+money(gap)+", but you are buying a replacement one panel at a time.";}
+ $('seal').textContent=seal; $('headline').textContent=head;
+ $('verdictText').textContent="Replace costs "+money(c.myInstall)+" out of your pocket today (install "+money(c.install)+" + removal "+money(c.removal)+(c.effShare>0?", neighbour carrying "+Math.round(c.effShare*100)+"%":"")+") against a true "+hold+"-year cost of "+money(c.replaceNPV)+". Repair's true cost is "+money(c.repairNPV)+(c.secondCost>0?" — including a replacement in year "+num('repairLife')+" when the repair dies, worth "+money(c.secondCost)+" today":"")+". Removing it saves the lumber and charges you "+money(c.privacyPV)+" in privacy and pet value given up.";
+ // break-even per-ft solver: replace NPV == repair NPV
+ let lo=1,hi=200; for(let i=0;i<50;i++){const mid=(lo+hi)/2; if(calc(mid).replaceNPV<c.repairNPV) lo=mid; else hi=mid;}
+ $('solvers').textContent="Break-even replace quote: $"+hi.toFixed(2)+"/ft — below that, replacing beats repairing. Neighbour share counted: "+Math.round(c.effShare*100)+"%"+(num('nshare')>0&&c.effShare===0?" (you entered "+num('nshare')+"% but it is not agreed yet, so it counts as $0 — as it should).":".");
+ const total=c.repairNPV+c.replaceNPV+c.removeNPV+c.patchNPV;
+ const cols=["#B49A5B","#8A5A33","#5c7355","#7a3b3b"];
+ $('bar').innerHTML=roads.map((x,i)=>'<div style="width:'+Math.max(4,x[1]/total*100)+'%;background:'+cols[i]+'"></div>').join('');
+ $('barLegend').textContent=roads.map(x=>x[0]+" "+money(x[1])).join(' · ');
+ $('ledger').innerHTML='<table><tr><th>Road</th><th>True cost (NPV)</th><th>Per year</th><th>Per month</th></tr>'+roads.map(x=>'<tr><td>'+x[0]+'</td><td>'+money(x[1])+'</td><td>'+money(x[1]/hold)+'</td><td>'+money(x[1]/hold/12)+'</td></tr>').join('')+'</table>';
+ let rows='<table><tr><th>Quote $/ft</th><th>Replace NPV</th><th>vs repair</th></tr>';
+ [-0.3,-0.15,0,0.15,0.3,0.5].forEach(f=>{const pf=num('perFt')*(1+f), cc=calc(pf); const lit=Math.abs(pf-hi)<num('perFt')*0.08;
+  rows+='<tr'+(lit?' style="color:#B49A5B;font-weight:bold"':'')+'><td>$'+pf.toFixed(2)+'</td><td>'+money(cc.replaceNPV)+'</td><td>'+(cc.replaceNPV<c.repairNPV?'beats repair by '+money(c.repairNPV-cc.replaceNPV):'loses by '+money(cc.replaceNPV-c.repairNPV))+'</td></tr>';});
+ $('sens').innerHTML=rows+'</table>';
+ renderSaved();
+}
+function gather(){const o={};document.querySelectorAll('input,select').forEach(e=>{if(e.id)o[e.id]=e.value});return o}
+function applyPreset(name){const p=PRESETS[name];Object.keys(p).forEach(k=>{if($(k))$(k).value=p[k]});render()}
+$('presets').innerHTML=Object.keys(PRESETS).map(n=>'<button data-p="'+n+'">'+n+'</button>').join('');
+document.querySelectorAll('#presets button').forEach(b=>b.onclick=()=>applyPreset(b.dataset.p));
+$('material').onchange=()=>{const m=MATERIALS[$('material').value];$('perFt').value=m.perFt;$('newLife').value=m.life;$('newUpkeep').value=m.upkeep;render()};
+document.querySelectorAll('input,select').forEach(e=>e.addEventListener('input',render));
+function renderSaved(){const list=JSON.parse(localStorage.getItem('fenceCases')||'[]');$('saved').innerHTML=list.length?list.map((s,i)=>'<div><span><strong>'+s.name+'</strong> — '+s.summary+'</span><span><button data-load="'+i+'">Load</button> <button data-del="'+i+'">Delete</button></span></div>').join(''):'<p class="small">No saved cases yet.</p>';
+ document.querySelectorAll('[data-load]').forEach(b=>b.onclick=()=>{const s=list[+b.dataset.load];Object.keys(s.data).forEach(k=>{if($(k))$(k).value=s.data[k]});render()});
+ document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{list.splice(+b.dataset.del,1);localStorage.setItem('fenceCases',JSON.stringify(list));renderSaved()});}
+$('saveBtn').onclick=()=>{const c=calc();const list=JSON.parse(localStorage.getItem('fenceCases')||'[]');list.push({name:$('caseName').value||'Untitled fence',summary:'Replace '+money(c.replaceNPV)+' · Repair '+money(c.repairNPV)+' · Remove '+money(c.removeNPV),data:gather()});localStorage.setItem('fenceCases',JSON.stringify(list));renderSaved()};
+$('copyBtn').onclick=()=>{const c=calc();const t='The Fence Verdict — '+($('caseName').value||'my fence')+': '+$('headline').textContent+' Repair '+money(c.repairNPV)+', replace '+money(c.replaceNPV)+', remove '+money(c.removeNPV)+', patch '+money(c.patchNPV)+'. '+$('solvers').textContent;navigator.clipboard&&navigator.clipboard.writeText(t);$('copyBtn').textContent='Copied ✓';setTimeout(()=>$('copyBtn').textContent='Copy summary',1500)};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+</script></body></html>
